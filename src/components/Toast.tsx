@@ -48,12 +48,14 @@ const Toast = ({ message, type = 'success', visible }: Props) => {
 
   if (!visible) return null;
 
+  const isSuccess = type === 'success';
+
   return (
     <Animated.View
       style={[
         styles.toast,
+        isSuccess ? styles.success : styles.error,
         {
-          backgroundColor: type === 'success' ? colors.success : colors.error,
           opacity,
           transform: [{ translateY }],
         },
@@ -67,19 +69,29 @@ const Toast = ({ message, type = 'success', visible }: Props) => {
 const styles = StyleSheet.create({
   toast: {
     position: 'absolute',
-    bottom: 50,
+    bottom: 60,
     alignSelf: 'center',
     width: width * 0.9,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: 8,
-    elevation: 5,
-    zIndex: 999,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+    borderRadius: 10,
+    elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    zIndex: 9999,
+  },
+  success: {
+    backgroundColor: colors.success,
+  },
+  error: {
+    backgroundColor: colors.error,
   },
   message: {
     color: colors.white,
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: '700',
     textAlign: 'center',
   },
 });

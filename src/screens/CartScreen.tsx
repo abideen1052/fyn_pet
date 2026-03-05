@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Image,
   StyleSheet,
+  Platform,
 } from 'react-native';
 import colors from '../themes/colors';
 import useCartStore from '../store/cartStore';
@@ -44,9 +45,15 @@ const CartScreen = () => {
               onError={() => setImgError(true)}
             />
             <View style={styles.info}>
-              <Text style={styles.name}>{item.name}</Text>
-              <Text style={styles.breed}>{item.breed}</Text>
-              <Text style={styles.qty}>Qty: {item.quantity}</Text>
+              <Text style={styles.name} numberOfLines={1}>
+                {item.name}
+              </Text>
+              <Text style={styles.breed} numberOfLines={1}>
+                {item.breed}
+              </Text>
+              <View style={styles.qtyContainer}>
+                <Text style={styles.qty}>Qty: {item.quantity}</Text>
+              </View>
               <Text style={styles.price}>
                 ${(parseFloat(item.price) * item.quantity).toFixed(2)}
               </Text>
@@ -76,94 +83,140 @@ const styles = StyleSheet.create({
   },
   list: {
     padding: 16,
-    paddingBottom: 100,
+    paddingBottom: 120,
   },
   empty: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 20,
   },
   emptyText: {
     fontSize: 18,
     color: colors.gray,
+    fontWeight: '500',
+    marginTop: 10,
   },
   item: {
     flexDirection: 'row',
     backgroundColor: colors.white,
-    borderRadius: 12,
-    marginBottom: 12,
-    overflow: 'hidden',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
+    borderRadius: 18,
+    marginBottom: 16,
+    padding: 10,
+    alignItems: 'center',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.08,
+        shadowRadius: 10,
+      },
+      android: {
+        elevation: 4,
+      },
+    }),
+    borderWidth: 1,
+    borderColor: colors.lightGray,
   },
   image: {
-    width: 90,
-    height: 90,
+    width: 85,
+    height: 85,
+    borderRadius: 14,
+    backgroundColor: colors.lightGray,
   },
   info: {
     flex: 1,
-    padding: 10,
-    justifyContent: 'space-around',
+    marginLeft: 15,
+    justifyContent: 'center',
   },
   name: {
-    fontWeight: '700',
-    fontSize: 15,
+    fontWeight: '800',
+    fontSize: 16,
     color: colors.black,
+    marginBottom: 2,
   },
   breed: {
-    fontSize: 12,
+    fontSize: 13,
     color: colors.gray,
+    fontWeight: '500',
+    marginBottom: 6,
+  },
+  qtyContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   qty: {
     fontSize: 12,
-    color: colors.gray,
+    color: colors.primary,
+    fontWeight: '700',
+    backgroundColor: 'rgba(255, 107, 53, 0.1)',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 6,
   },
   price: {
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 16,
+    fontWeight: '800',
     color: colors.primary,
+    marginTop: 4,
   },
   removeBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(220, 53, 69, 0.08)',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 14,
+    marginLeft: 10,
   },
-  removeText: { fontSize: 16, color: colors.error, fontWeight: '700' },
+  removeText: {
+    fontSize: 14,
+    color: colors.error,
+    fontWeight: 'bold',
+  },
   footer: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
     backgroundColor: colors.white,
-    padding: 20,
+    padding: 24,
+    paddingBottom: Platform.OS === 'ios' ? 40 : 24,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
     borderTopWidth: 1,
-    borderColor: colors.border,
-    elevation: 8,
+    borderColor: colors.lightGray,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: -4 },
+        shadowOpacity: 0.1,
+        shadowRadius: 10,
+      },
+      android: {
+        elevation: 20,
+      },
+    }),
   },
   heading: {
-    fontSize: 22,
-    fontWeight: '700',
+    fontSize: 28,
+    fontWeight: '800',
     color: colors.black,
-    marginHorizontal: 16,
-    marginVertical: 8,
+    marginBottom: 20,
+    marginTop: 10,
   },
   totalLabel: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: colors.black,
+    fontSize: 16,
+    fontWeight: '600',
+    color: colors.gray,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
   },
   totalAmount: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: colors.primary,
+    fontSize: 24,
+    fontWeight: '900',
+    color: colors.black,
   },
 });
 

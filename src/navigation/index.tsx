@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import colors from '../themes/colors';
 import PetListScreen from '../screens/PetListScreen';
-import { Text } from 'react-native';
+import { Text, StyleSheet } from 'react-native';
 import CartScreen from '../screens/CartScreen';
 import AddPetScreen from '../screens/AddPetScreen';
 import useCartStore from '../store/cartStore';
@@ -26,14 +26,14 @@ export default function AppNavigator() {
           component={PetListScreen}
           options={{
             tabBarLabel: 'Pets',
-            tabBarIcon: () => <Text style={{ fontSize: 20 }}>🐾</Text>,
+            tabBarIcon: () => <Text style={styles.icon}>🐾</Text>,
           }}
         />
         <Tab.Screen
           name="Add Pet"
           component={AddPetScreen}
           options={{
-            tabBarIcon: () => <Text style={{ fontSize: 20 }}>➕</Text>,
+            tabBarIcon: () => <Text style={styles.icon}>➕</Text>,
           }}
         />
         <Tab.Screen
@@ -41,10 +41,16 @@ export default function AppNavigator() {
           component={CartScreen}
           options={{
             tabBarBadge: cartCount > 0 ? cartCount : undefined,
-            tabBarIcon: () => <Text style={{ fontSize: 20 }}>🛒</Text>,
+            tabBarIcon: () => <Text style={styles.icon}>🛒</Text>,
           }}
         />
       </Tab.Navigator>
     </NavigationContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  icon: {
+    fontSize: 20,
+  },
+});

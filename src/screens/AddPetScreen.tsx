@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import {
+  View,
   Text,
   ScrollView,
   Image,
   TouchableOpacity,
   StyleSheet,
   Alert,
+  Platform,
 } from 'react-native';
 import colors from '../themes/colors';
 import Input from '../components/Input';
@@ -23,7 +25,6 @@ import * as yup from 'yup';
 
 const AddPetScreen = () => {
   const [imageUri, setImageUri] = useState('');
-  console.log(imageUri);
   const [name, setName] = useState('');
   const [breed, setBreed] = useState('');
   const [age, setAge] = useState('');
@@ -82,6 +83,7 @@ const AddPetScreen = () => {
       setIsFetchingImage(false);
     }
   };
+
   const validateForm = async () => {
     try {
       await petFormSchema.validate(
@@ -94,7 +96,6 @@ const AddPetScreen = () => {
       if (e instanceof yup.ValidationError) {
         setErrors(getValidationErrors(e));
       }
-
       return false;
     }
   };
@@ -128,66 +129,89 @@ const AddPetScreen = () => {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Add New Pet</Text>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      <View>
+        <Text style={styles.title}>Add Pet</Text>
+        <Text style={styles.subtitle}>Enter your pet details below</Text>
+      </View>
 
-      {/* Image Picker */}
-      <TouchableOpacity style={styles.imagePicker} onPress={handlePickImage}>
+      {/* Image Picker Section */}
+      <TouchableOpacity
+        activeOpacity={0.8}
+        style={styles.imagePicker}
+        onPress={handlePickImage}
+      >
         {imageUri ? (
           <Image source={{ uri: imageUri }} style={styles.previewImage} />
         ) : (
-          <Text style={styles.imagePlaceholder}>📷 Tap to Upload Photo</Text>
+          <View style={styles.imagePlaceholderContainer}>
+            <Text style={styles.placeholderIcon}>📸</Text>
+            <Text style={styles.imagePlaceholder}>Upload Pet Photo</Text>
+          </View>
         )}
       </TouchableOpacity>
 
       <Button
-        label="Fetch Random Pet Images"
+        label="Generate Random Photo"
         onPress={handleFetchImage}
         variant="outline"
         loading={isFetchingImage}
         style={styles.fetchBtn}
       />
 
-      <Input
-        label="Pet Name"
-        placeholder="e.g. Max"
-        value={name}
-        onChangeText={setName}
-        error={errors.name}
-      />
+      {/* Form Section */}
+      <View style={styles.formSection}>
+        <Input
+          label="Pet Name"
+          placeholder="e.g. Max"
+          value={name}
+          onChangeText={setName}
+          error={errors.name}
+        />
 
-      <Input
-        label="Breed"
-        placeholder="e.g. Golden Retriever"
-        value={breed}
-        onChangeText={setBreed}
-        error={errors.breed}
-      />
+        <Input
+          label="Breed"
+          placeholder="e.g. Golden Retriever"
+          value={breed}
+          onChangeText={setBreed}
+          error={errors.breed}
+        />
 
-      <Input
-        label="Age"
-        placeholder="e.g. 2"
-        keyboardType="numeric"
-        value={age}
-        onChangeText={setAge}
-        error={errors.age}
-      />
+        <View style={styles.row}>
+          <View style={styles.flex1}>
+            <Input
+              label="Age"
+              placeholder="e.g. 2"
+              keyboardType="numeric"
+              value={age}
+              onChangeText={setAge}
+              error={errors.age}
+            />
+          </View>
+          <View style={styles.flex1}>
+            <Input
+              label="Price ($)"
+              placeholder="e.g. 250"
+              keyboardType="numeric"
+              value={price}
+              onChangeText={setPrice}
+              error={errors.price}
+            />
+          </View>
+        </View>
 
-      <Input
-        label="Price ($)"
-        placeholder="e.g. 250"
-        keyboardType="numeric"
-        value={price}
-        onChangeText={setPrice}
-        error={errors.price}
-      />
+        <Button
+          label="Submit Pet Details"
+          onPress={handleSubmit}
+          style={styles.submitBtn}
+          loading={isLoading}
+        />
+      </View>
 
-      <Button
-        label="Submit Pet"
-        onPress={handleSubmit}
-        style={styles.submitBtn}
-        loading={isLoading}
-      />
       <Toast
         message={toast.message}
         type={toast.type}
@@ -203,40 +227,86 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    padding: 16,
-    paddingBottom: 40,
+    padding: 24,
+    paddingBottom: 100,
   },
   title: {
-    fontSize: 22,
-    fontWeight: '700',
+    fontSize: 32,
+    fontWeight: '900',
     color: colors.black,
-    marginVertical: 8,
+    marginBottom: 4,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: colors.gray,
+    marginBottom: 24,
+    fontWeight: '500',
   },
   imagePicker: {
-    height: 160,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: colors.border,
+    height: 180,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: colors.lightGray,
     borderStyle: 'dashed',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 16,
     backgroundColor: colors.white,
     overflow: 'hidden',
   },
   previewImage: {
     width: '100%',
     height: '100%',
+    resizeMode: 'cover',
+  },
+  imagePlaceholderContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  placeholderIcon: {
+    fontSize: 40,
+    marginBottom: 10,
   },
   imagePlaceholder: {
-    fontSize: 15,
+    fontSize: 14,
     color: colors.gray,
+    fontWeight: '600',
   },
   fetchBtn: {
-    marginBottom: 20,
+    marginBottom: 30,
+    height: 52,
+    borderRadius: 16,
+  },
+  formSection: {
+    backgroundColor: colors.white,
+    borderRadius: 28,
+    padding: 24,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.08,
+        shadowRadius: 15,
+      },
+      android: {
+        elevation: 4,
+      },
+    }),
+    borderWidth: 1,
+    borderColor: colors.lightGray,
   },
   submitBtn: {
-    marginTop: 8,
+    marginTop: 20,
+    height: 58,
+    borderRadius: 18,
+    backgroundColor: colors.primary,
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 15,
+  },
+  flex1: {
+    flex: 1,
   },
 });
 

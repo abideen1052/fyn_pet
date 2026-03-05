@@ -1,97 +1,100 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🐾 PetShop — React Native App
 
-# Getting Started
+A simple Pet Shop mobile application that allows users to upload pet details, fetch random pet images, and manage a shopping cart.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## Platform
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- React Native CLI
+- Android & iOS
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## Features
 
-# OR using Yarn
-yarn start
+- Upload pet image from Camera or Gallery
+- Fetch random pet image
+- Add pet details with form validation
+- Submit pet details to mock API
+- Pet listing with card UI
+- Cart management — add, remove, view total
+
+---
+
+## Tech Stack
+
+| Library                         | Purpose                      |
+| ------------------------------- | ---------------------------- |
+| `React Native CLI`              | Mobile framework             |
+| `TypeScript`                    | Type safety                  |
+| `@react-navigation/bottom-tabs` | Tab navigation               |
+| `zustand`                       | Global cart state management |
+| `yup`                           | Form validation              |
+| `react-native-image-picker`     | Camera and gallery access    |
+
+---
+
+## APIs Used
+
+| API                                       | Method | Purpose                |
+| ----------------------------------------- | ------ | ---------------------- |
+| `https://reqres.in/api/users`             | POST   | Submit pet details     |
+| `https://dog.ceo/api/breeds/image/random` | GET    | Fetch random pet image |
+
+---
+
+## Project Structure
+
+```
+src/
+├── api/
+│   ├── apiManager.ts    — core fetch function
+│   └── endpoints.ts     — all API URLs
+├── components/
+│   ├── Button.tsx
+│   ├── Input.tsx
+│   ├── PetCard.tsx
+│   └── Toast.tsx
+├── screens/
+│   ├── AddPetScreen.tsx
+│   ├── PetListScreen.tsx
+│   └── CartScreen.tsx
+├── store/
+│   └── cartStore.ts     — Zustand cart store
+├── theme/
+│   └── colors.ts
+├── types/
+│   └── index.ts
+└── utilities/
+    └── validations.ts   — Yup schemas
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Setup
 
-### Android
+```bash
+# 1. Clone the repo
+git clone <repo-url>
+cd PetShop
 
-```sh
-# Using npm
-npm run android
+# 2. Install dependencies
+npm install
 
-# OR using Yarn
-yarn android
+# 3. iOS only
+cd ios && pod install && cd ..
+
+# 4. Run
+npx react-native run-android
+npx react-native run-ios
 ```
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## Architecture
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- **apiManager** — centralised fetch function that handles GET and POST with proper headers. Easy to extend with auth tokens in future.
+- **Zustand** — global cart state shared across PetListScreen and CartScreen without prop drilling.
+- **Yup** — validation schema kept in `utilities/validations.ts` separate from screen logic for reusability.
+- **Reusable components** — Button, Input, PetCard, Toast are generic and used across screens.
